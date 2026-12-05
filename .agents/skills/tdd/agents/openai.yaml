@@ -1,0 +1,5 @@
+interface:
+  display_name: "TDD"
+  short_description: "Develop one observable behaviour per red-green cycle."
+policy:
+  allow_implicit_invocation: true
