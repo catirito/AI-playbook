@@ -1,6 +1,6 @@
 ---
 name: to-tasks
-description: Turn an existing project specification into a local Markdown task list with verifiable outcomes and dependencies.
+description: Turn an existing project specification into a local Markdown task list with verifiable outcomes and dependencies, then hand ready tasks to Implement unless the user requests planning only.
 ---
 
 # Plan the work from a specification
@@ -19,4 +19,8 @@ Follow the project's conventions for format, language and location. By default, 
 
 Read any existing task list before editing. If it belongs to this spec, match entries by outcome, reuse their IDs and preserve progress, notes and user edits. Add only missing work. Leave a current list untouched. If new wording conflicts with recorded work or the target belongs to another spec, resolve the conflict with the user before replacing anything.
 
-Read back the saved plan, verify the source link, acceptance checks and dependencies, and return a link to the file. Stop at the plan. Do not execute tasks, change their completion status, create tickets or publish to a tracker.
+Read back the saved plan, verify the source link, acceptance checks and dependencies, and share a link to it. Keep the plan local unless the user requested a tracker.
+
+## Start ready work
+
+Once the plan is verified, apply [Implement](../implement/SKILL.md) to the saved plan in the same run. It selects ready tasks, records verified outcomes and rechecks dependencies after each completion. Use this handoff for both new and existing plans. If the user requested planning only, stop after sharing the plan. If they limited execution to particular tasks, pass that scope along.
