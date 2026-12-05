@@ -7,6 +7,8 @@ description: Deliver a selected specification or execute ready work from a task 
 
 Read the selected spec, the destination project's instructions, and the task plan if one was handed over. Follow the plan's source link to the actual spec. Identify the outcome, scope and acceptance checks before editing. For a small spec selected for direct delivery, work from its criteria without generating a task list.
 
+Before editing, identify the destination repository and its intended main branch. Start a delivery branch from the current target base or resume the branch already holding this delivery. Record the base commit. Isolate the delivery from unrelated local commits and uncommitted work.
+
 ## Deliver one outcome
 
 Use the agreed public interface. When a material design choice spans components or changes their responsibilities, read and apply [Architect](../architect/SKILL.md) before writing the affected code. Carry the chosen design into the next TDD cycle. Ask about an unresolved choice only if it changes the promised outcome or prevents safe progress.
@@ -25,4 +27,14 @@ Apply [TDD](../tdd/SKILL.md) to features, bug fixes and changes in observable be
 
 Once the implementation is complete, make one local commit. A blocked task or a missing required check keeps the run open. Recheck completion when work resumes.
 
-Review the diff and commit only changes that belong to this delivery, including its task status updates where applicable. Preserve unrelated changes in both the working tree and the index. If the delivery is already committed, verify the existing commit and reuse it. Report the commit hash and subject with the verification results. Pushing requires a separate request.
+Review the diff and commit only changes that belong to this delivery, including its task status updates where applicable. Preserve unrelated changes in both the working tree and the index. If the delivery is already committed, verify the existing commit and reuse it. Record the commit hash and subject with the verification results.
+
+## Review and publish
+
+1. Apply [Code Review](../code-review/SKILL.md) to the full delivery from the recorded base through the committed head, with the spec and acceptance evidence. Implement owns the run until the review returns.
+2. On **Request changes**, address the blockers on the same branch. Apply TDD to defects, rerun relevant checks and commit corrections separately. If only evidence was missing, collect it against the same revision. Request another review of the full delivery, highlighting the changes. Optional suggestions alone do not reopen an approved delivery.
+3. On **Approve**, confirm the delivery head matches the reviewed commit and fetch the current remote main. If the base has moved, incorporate it on the delivery branch, verify the result and have the updated revision reviewed.
+4. Merge the reviewed delivery into main and push it to the remote.
+5. Verify the delivery reached remote main. Report the reviewed and published commits.
+
+Use the repository's existing integration rules, including its PR workflow where required. A concurrent update returns the run to the base check. Report any unresolved publication blocker with the approved commit and the remote's reason.
