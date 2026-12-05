@@ -1,0 +1,5 @@
+interface:
+  display_name: "Architect"
+  short_description: "Compare two designs and choose who owns each responsibility."
+policy:
+  allow_implicit_invocation: false

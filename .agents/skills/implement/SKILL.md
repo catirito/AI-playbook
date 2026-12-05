@@ -9,7 +9,7 @@ Read the selected spec, the destination project's instructions, and the task pla
 
 ## Deliver one outcome
 
-Use the agreed public interface. When a material design choice spans components or changes their responsibilities, consult the Architect skill. Until it exists, use the project's established design decisions. Ask about an unresolved choice only if it changes the promised outcome or prevents safe progress.
+Use the agreed public interface. When a material design choice spans components or changes their responsibilities, read and apply [Architect](../architect/SKILL.md) before writing the affected code. Carry the chosen design into the next TDD cycle. Ask about an unresolved choice only if it changes the promised outcome or prevents safe progress.
 
 Apply [TDD](../tdd/SKILL.md) to features, bug fixes and changes in observable behaviour. Run focused tests and relevant type checks as the work progresses. For documentation or configuration changes, exercise the affected path or inspect the resulting artifact. Verify the acceptance criteria where the user or caller observes the outcome. At the end of the requested scope, run the project's relevant regression suite and report any checks that could not run. Follow the project's and user's Git instructions.
 
