@@ -11,7 +11,7 @@ Run after Implement commits the requested scope, or when the user requests a rev
 
 **Spec.** What did the user agree to receive? For each applicable acceptance criterion, identify the observation that demonstrates it. Check for missing behaviour, incorrect results and additions outside the agreed scope.
 
-**Standards.** Does the change respect the project's documented rules? Check the affected paths for regressions and material risks to security, maintainability or performance. Cite the rule or explain the concrete impact. Label matters of preference as optional suggestions.
+**Standards.** Does the change respect the project's documented rules? Check the affected paths for regressions and material risks to security, maintainability or performance. Identify which existing behaviour is at risk and what evidence shows it still works. For a maintainability finding, point to the affected code and the concrete cost. Treat preferences and improvements that depend only on hypothetical future needs as optional suggestions.
 
 Give each question its own findings. When independent reviewers are available, they can examine the same revision in parallel. A single reviewer can make both passes separately.
 
@@ -24,7 +24,7 @@ For a reported runtime defect, reproduce the behaviour on the reviewed revision.
 Report the revision, findings under Spec and Standards, and one verdict:
 
 - **Approve** when the applicable acceptance criteria have sufficient evidence and no blocking finding remains. Optional suggestions may remain open.
-- **Request changes** when a criterion fails, a material violation remains, or required evidence is missing. For each blocker, describe the smallest observable condition that would close it.
+- **Request changes** when a criterion fails, a material violation remains, the change demonstrably adds avoidable maintenance work, or required evidence is missing. For each one, describe the smallest observable condition that would close it.
 
 The reviewer reports findings. During an authorized implementation run, Implement owns the corrections: reproduce verified defects with TDD, supply missing evidence, rerun the affected checks, and commit any code changes separately. Code Review then checks the corrected revision against the original base, verifies each blocker and examines the effects of the fix. If verification was the only issue, the same revision can be reviewed with the new evidence.
 
