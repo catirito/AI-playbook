@@ -1,0 +1,3 @@
+interface:
+  display_name: "Bug Report"
+  short_description: "Trace a reported defect to its cause and document the fix."

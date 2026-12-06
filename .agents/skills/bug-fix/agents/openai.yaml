@@ -1,0 +1,3 @@
+interface:
+  display_name: "Bug Fix"
+  short_description: "Correct a documented defect and verify the original failure."
