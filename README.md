@@ -63,10 +63,6 @@ npx skills@latest add catirito/AI-playbook --agent opencode --skill '*'
 
 ## Use the skills
 
-In Codex, try this first:
-
-> $refine I want to print the room availability I saw, even if someone books a room before I press Print.
-
 | Skill | When to use it |
 | --- | --- |
 | [refine](.agents/skills/refine/SKILL.md) | Clarify a request through numbered questions. Each round shows the agent's confidence. The interview ends with a restatement and an offer to save a spec. |
