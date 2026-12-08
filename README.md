@@ -72,6 +72,7 @@ npx skills@latest add catirito/AI-playbook --agent opencode --skill '*'
 | [bug-report](.agents/skills/bug-report/SKILL.md) | Report a problem in your own words. The agent investigates the cause, clarifies misunderstood requirements with Refine, and hands the numbered report to Bug Fix. Say “report only” to stop after documentation. |
 | [bug-fix](.agents/skills/bug-fix/SKILL.md) | Hand a numbered bug report to Implement for correction and delivery. The report records verification of the original failure. |
 | [implement](.agents/skills/implement/SKILL.md) | Deliver a spec or ready tasks on a branch, commit the work, and request review. After approval it integrates and pushes the delivery under the repository's existing rules. |
+| [prototype](.agents/skills/prototype/SKILL.md) | Try a design or feasibility question in a disposable experiment and carry the useful findings into a future implementation. |
 | [architect](.agents/skills/architect/SKILL.md) | Compare two designs and decide which module owns each responsibility. Call it explicitly or let Implement consult it when a design choice affects several components. |
 | [tdd](.agents/skills/tdd/SKILL.md) | Develop one observable behaviour at a time. Run a failing test, make it pass, and rerun it after any small refactor. |
 | [code-review](.agents/skills/code-review/SKILL.md) | Review committed changes against the spec and the project's standards. A standalone review returns a verdict. During delivery, Implement takes care of corrections and requests another review. |
