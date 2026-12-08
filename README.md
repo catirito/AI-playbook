@@ -63,6 +63,37 @@ npx skills@latest add catirito/AI-playbook --agent opencode --skill '*'
 
 ## Use the skills
 
+Start with **Refine** to explore an idea. Check the restatement and correct it as needed. If a decision needs an experiment, try **Prototype** before asking **To Spec** to document the result.
+
+```mermaid
+flowchart TD
+    accTitle: From Refine to Implement
+    accDescr: Refine an idea and check the restatement. Optionally test an open question with Prototype before requesting a spec. Specs, ready tasks, and confirmed bug reports lead to Implement.
+
+    refine("<b>Refine</b><br/>Clarify the goal")
+    restate("<b>In Your Own Words</b><br/>Check the brief")
+    prototype("<b>Prototype</b><br/>Test an idea")
+    spec("<b>To Spec</b><br/>Record the agreement")
+    tasks("<b>To Tasks</b><br/>Split the delivery")
+    bug("<b>Bug Report</b><br/>Establish the cause")
+    fix("<b>Bug Fix</b><br/>Prepare the correction")
+    build("<b>Implement</b><br/>Build and verify")
+
+    refine -->|Restate| restate
+    restate -->|Correct| refine
+    refine -->|Request a spec| spec
+    refine -.->|Experiment| prototype
+    prototype -.->|Request a spec| spec
+
+    spec -->|One delivery| build
+    spec -.->|Multiple deliveries| tasks
+    tasks -->|Ready tasks| build
+    bug -->|Confirmed report| fix
+    fix --> build
+```
+
+Dotted arrows mark optional steps. You can stop at the restatement or the experiment. To Spec and Bug Report can also call Refine to resolve an open question and then resume their own work. To stop with a document, choose the spec alone, request “plan only” for tasks, or “report only” for a defect. A standalone Code Review ends with its verdict.
+
 | Skill | When to use it |
 | --- | --- |
 | [refine](.agents/skills/refine/SKILL.md) | Clarify a request through numbered questions. Each round shows the agent's confidence. The interview ends with a restatement in your language. |
