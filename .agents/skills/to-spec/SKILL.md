@@ -1,15 +1,15 @@
 ---
 name: to-spec
-description: Write a local Markdown specification when the user asks to document a brief or accepts the offer at the end of a refinement interview.
+description: Write a local Markdown specification when the user asks to document a brief. Clarify decisions that affect the delivery before saving it.
 ---
 
 # Document the agreed brief
 
-A direct request to use this skill or an acceptance of the documentation offer is enough to write the file. Use the request, the latest restatement if there is one, and any corrections. A prior interview is optional.
+Start with the request, any existing restatement, and the user's latest corrections. If the outcome, scope, and acceptance criteria are clear, write the spec directly. If a decision would change what gets delivered or how success is judged, use [Refine](../refine/SKILL.md) for that open decision. Once the interview returns the clarified brief, save the requested spec. The original request is sufficient authorisation to write it.
 
 Write for an agent who has not seen the conversation. Explain the problem and intended result, identify what the delivery covers and any relevant exclusions, and give observable acceptance criteria. Preserve agreed terms, thresholds and constraints. Use a few paragraphs or bullets for a small change. Omit the interview history and empty sections.
 
-Include only settled decisions as requirements. If a material question remains, identify it separately and explain which part of the outcome it affects. Leave an unspecified threshold open rather than choosing one to make a criterion look testable.
+Include only settled decisions as requirements. Record deliberately deferred decisions as open, with the affected scope. Leave an unspecified threshold open rather than choosing one to make a criterion look testable.
 
 ## Save the specification
 

@@ -65,9 +65,9 @@ npx skills@latest add catirito/AI-playbook --agent opencode --skill '*'
 
 | Skill | When to use it |
 | --- | --- |
-| [refine](.agents/skills/refine/SKILL.md) | Clarify a request through numbered questions. Each round shows the agent's confidence. The interview ends with a restatement and an offer to save a spec. |
+| [refine](.agents/skills/refine/SKILL.md) | Clarify a request through numbered questions. Each round shows the agent's confidence. The interview ends with a restatement in your language. |
 | [in-your-own-words](.agents/skills/in-your-own-words/SKILL.md) | See what the agent understood while you can still correct it. Refine includes this step automatically. |
-| [to-spec](.agents/skills/to-spec/SKILL.md) | Save the agreed scope and acceptance criteria. Choose direct implementation for a small change, a task breakdown for a larger one, or stop at the document. |
+| [to-spec](.agents/skills/to-spec/SKILL.md) | Save a spec directly from a clear brief, or clarify open decisions with Refine first. Choose direct implementation for a small change, a task breakdown for a larger one, or stop at the document. |
 | [to-tasks](.agents/skills/to-tasks/SKILL.md) | Split a spec into verifiable tasks with real dependencies. Ready tasks start automatically. Say “plan only” to stop after saving the plan. |
 | [bug-report](.agents/skills/bug-report/SKILL.md) | Report a problem in your own words. The agent investigates the cause, clarifies misunderstood requirements with Refine, and hands the numbered report to Bug Fix. Say “report only” to stop after documentation. |
 | [bug-fix](.agents/skills/bug-fix/SKILL.md) | Hand a numbered bug report to Implement for correction and delivery. The report records verification of the original failure. |

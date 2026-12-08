@@ -11,11 +11,11 @@ Start with the user's account. Establish the triggering action, what happened an
 
 Trace the first point where behaviour diverges from the intended outcome. Test the competing explanations with an observation that would distinguish them. A screenshot can establish a symptom while leaving its cause open. While the cause is uncertain, keep the investigation in the conversation and say what evidence would resolve it.
 
-Distinguish an implementation defect from a misunderstood specification. Both can contribute. For a misunderstood or ambiguous requirement, use the interview and restatement from [Refine](../refine/SKILL.md) to clarify the disputed flow. Ask about cases that yield different outcomes. After showing the restatement, resume the investigation here. The numbered report documents the clarification in place of the standalone offer to write a spec. Record which interpretation produced the observed result and which behaviour the user intended. If the discussion establishes a new feature request, return that conclusion to the user.
+Distinguish an implementation defect from a misunderstood specification. Both can contribute. If the requirement is misunderstood or ambiguous, ask [Refine](../refine/SKILL.md) to clarify the disputed behaviour with the user. Use the returned restatement as the expected result and continue investigating the cause. Record which interpretation produced the observed result and which behaviour the user intended. If the discussion establishes a new feature request, return that conclusion to the user.
 
 ## Save and hand off
 
-Create the report only once the symptom is evidenced, the cause is established, the intended behaviour is clear, and any required refinement is complete. Fill in the [bug report template](assets/bug-report-template.md) in the destination project's language. Keep the status values in English.
+Create the report only once the symptom is evidenced, the cause is established, the intended behaviour is clear, and any required refinement is complete. Fill in the [bug report template](assets/bug-report-template.md) in the destination project's language.
 
 Save it under the destination project root as `bugs/001-short-failure-name.md`. Use a lowercase hyphenated symptom for the name. Resume an existing report for the same incident. Preserve existing reports.
 
