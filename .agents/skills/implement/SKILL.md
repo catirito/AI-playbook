@@ -13,7 +13,9 @@ Before editing, identify the destination repository and its intended main branch
 
 Choose the simplest solution that will remain easy to change. For a defect, fix the underlying cause. Before changing shared behaviour or stored data, identify what existing callers and users rely on. Preserve those outcomes unless the agreed scope explicitly changes them.
 
-Use the agreed public interface. When a material design choice spans components or changes their responsibilities, read and apply [Architect](../architect/SKILL.md) before writing the affected code. Carry the chosen design into the next TDD cycle. Ask about an unresolved choice only if it changes the promised outcome or prevents safe progress.
+Before creating a function or component, look for relevant ones in the project. Reuse a suitable implementation to avoid duplicating the same business rule. Keep similar code separate when the resemblance is incidental or the rules evolve independently.
+
+Use the agreed public interface. Keep local, reversible changes on the direct implementation path. When a concrete risk affects a choice within a component, briefly explain the deciding trade-off in the next progress update. Apply [Architect](../architect/SKILL.md) when the choice changes component responsibilities, shared contracts or a design decision that would be costly to reverse. Carry the chosen design into implementation. Ask about an unresolved choice only if it changes the promised outcome or prevents safe progress.
 
 Apply [TDD](../tdd/SKILL.md) to features, bug fixes and changes in observable behaviour. Run focused tests and relevant type checks as the work progresses. For documentation or configuration changes, exercise the affected path or inspect the resulting artifact. Verify the acceptance criteria where the user or caller observes the outcome. At the end of the requested scope, run the project's relevant regression suite and report any checks that could not run. Follow the project's and user's Git instructions.
 

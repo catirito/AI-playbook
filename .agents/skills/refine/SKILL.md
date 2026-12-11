@@ -5,7 +5,7 @@ description: Use when the user wants to shape a brief through an interview. Grou
 
 # Refine a brief
 
-Start from the request and the decisions the user has already made. Check relevant facts yourself using the conversation, project files, or other sources you can access. If different plausible answers would change the brief, ask the user to decide. Treat a recommendation as a proposal until the user accepts it or explicitly delegates the choice.
+Start from the request and the decisions the user has already made. Check relevant facts yourself using the conversation, project files, or other sources you can access. Identify the problem the proposed solution is meant to solve. Check assumptions that could change the decision and consider whether a simpler option would meet the same need. Ask only when the consequences leave a choice for the user about the approach, scope, outcome or acceptance criteria. Treat a recommendation as a proposal until the user accepts it or explicitly delegates the choice.
 
 Before each round, identify what is still unknown and what each answer would change. Ask first about the uncertainty with the greatest effect on the outcome. Group questions only if their prerequisites are settled and each can be answered independently. If one answer could change whether another question is needed, how to frame it, or which options make sense, defer that question. A single ready decision makes a complete round.
 
