@@ -7,7 +7,7 @@ description: Write a local Markdown specification when the user asks to document
 
 Start with the request, any existing restatement, and the user's latest corrections. If the outcome, scope, and acceptance criteria are clear, write the spec directly. If a decision would change what gets delivered or how success is judged, use [Refine](../refine/SKILL.md) for that open decision. Once the interview returns the clarified brief, save the requested spec. The original request is sufficient authorisation to write it.
 
-Write for an agent who has not seen the conversation. Explain the problem and intended result, identify what the delivery covers and any relevant exclusions, and give observable acceptance criteria. Preserve agreed terms, thresholds and constraints. Use a few paragraphs or bullets for a small change. Omit the interview history and empty sections.
+Make the specification understandable without the conversation. Explain the problem and intended result, identify what the delivery covers and any relevant exclusions, and give observable acceptance criteria. Preserve agreed terms, thresholds and constraints. Use a few paragraphs or bullets for a small change. Omit the interview history and empty sections.
 
 Include only settled decisions as requirements. Record deliberately deferred decisions as open, with the affected scope. Leave an unspecified threshold open rather than choosing one to make a criterion look testable.
 
@@ -17,8 +17,8 @@ Use the destination project's instructions and existing specifications to choose
 
 Read back the saved Markdown and compare its scope and criteria with the latest agreement. Return a link to the actual local file, with any material open question noted briefly.
 
-## Offer the next step
+## Start implementation
 
-After linking the saved spec, recommend one route and explain why in a sentence. Recommend [Implement](../implement/SKILL.md) directly when a single bounded change and one end-to-end demonstration cover the criteria. Recommend [To Tasks](../to-tasks/SKILL.md) when there are independently verifiable deliveries or a real prerequisite between them. Use the shape of the work to judge size.
+Once the requirements are confirmed and approved, pass the saved specification to [Implement](../implement/SKILL.md).
 
-Ask one question in the user's language. Offer direct implementation, a task breakdown followed by automatic execution of ready tasks, or stopping at the document. Put the recommended option first. Wait for the choice before handing the exact saved spec to the selected skill. Honour an explicit plan-only request by producing just the task list. If an open decision affects delivery, say which work it blocks.
+Stop after linking the spec if the user requested documentation only. If the user explicitly requests a task breakdown, pass the spec to [To Tasks](../to-tasks/SKILL.md) instead. For a plan only, stop after saving the task list.

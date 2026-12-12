@@ -5,9 +5,9 @@ description: Deliver a selected specification or execute ready work from a task 
 
 # Implement
 
-Read the selected spec, project instructions and any associated task plan. Follow the plan's link to the spec. Identify the outcome, scope and acceptance criteria before editing. Follow the project's development, verification, security and delivery rules, using this skill's defaults where none are specified. For direct delivery, use the spec without creating tasks.
+Read the delivery brief, project instructions and any associated task plan. Follow the plan's link to the spec. Identify the outcome, scope and acceptance criteria before editing. Follow the project's development, verification, security and delivery rules, using this skill's defaults where none are specified. For direct delivery, work directly from the brief without creating tasks.
 
-Before editing, confirm the repository and target branch. By default, start a delivery branch from the current target or resume this delivery's branch. Record the base commit and isolate the work from unrelated commits and uncommitted changes.
+Record the base commit or a snapshot of the relevant files. In a repository, confirm the target branch. When authorised, start a delivery branch from the current target or resume this delivery's branch. Preserve unrelated commits, staged changes and local edits.
 
 ## Deliver one outcome
 
@@ -15,27 +15,29 @@ Choose the simplest maintainable solution. Fix defects at their cause. Before ch
 
 Use the agreed public interface. Check for reusable functions or components before creating new ones. Share business rules but keep incidental similarities and independently evolving rules separate.
 
-Implement local, reversible choices directly. For concrete risks within a component, explain the deciding trade-off in the next update. Apply [Architect](../architect/SKILL.md) to changes in responsibilities, shared contracts or costly-to-reverse decisions. Implement the chosen design. Ask only about unresolved choices affecting the outcome or safe progress.
+Implement local, reversible choices directly. For concrete risks within a component, explain the deciding trade-off in the next update. Apply the [Architect](../architect/SKILL.md) skill before irreversible migrations or high-risk decisions about component responsibilities, shared contracts, data ownership, recovery, concurrency or scaling. Reuse settled decisions. Ask only about unresolved choices affecting the outcome or safe progress.
 
 Apply [TDD](../tdd/SKILL.md) to features, fixes and observable behaviour changes. Run focused tests and relevant type checks throughout. For documentation or configuration, exercise the affected path or inspect the artifact. Verify acceptance where users or callers observe results. Finish with relevant project regression tests and report unrun checks. Follow user and project Git instructions.
 
 ## Advance a task plan
 
-- Read the current plan. Immediately start the first unfinished, in-scope task available to you with all named prerequisites verified. Respect other agents' ownership. On resumption, inspect existing changes and evidence first.
+- Read the current plan. Immediately start the first unfinished, in-scope task available to you with all named prerequisites verified. Leave work assigned to others untouched. On resumption, inspect existing changes and evidence first.
 - Verify acceptance before recording completion and concise evidence under the existing task ID. Preserve other entries and user edits. Reopen completed tasks only when new evidence invalidates them.
 - Investigate failed checks and retry within scope. Leave blocked tasks open and record the missing condition. Unresolved material decisions or missing inputs block only affected work.
 - Reread the plan after each completion or blocker change. Automatically continue newly ready and independent work in plan order during the same run. Report verified outcomes, checks, open work and what would unblock it.
 
-## Commit the completed work
+## Verify the delivery
 
-Blocked tasks or missing required checks keep the run open. Recheck completion on resumption.
+Request an independent [Code Review](../code-review/SKILL.md) of the exact working tree or committed changes against the recorded base. Include the brief, acceptance evidence and prior verdicts. If independent review is unavailable, report it as pending. Never approve your own work.
 
-Review the diff. Make one local commit covering only the completed delivery and its task updates. Preserve unrelated working tree and index changes. Verify and reuse an existing delivery commit. Record its hash and subject with verification results.
+If a review escalates a decision, pause corrections, further reviews and delivery. Give the user the blockers and evidence, then wait for their decision. Otherwise, on **Request changes**, fix the blockers, rerun affected checks and request another review. If only evidence was missing, supply it for the same revision.
 
-## Review and publish
+Require passing checks and independent approval of the final changes before integration or presentation for human validation. If human review is required, pause for it before integrating.
 
-1. Obtain independent [Code Review](../code-review/SKILL.md) of the full delivery from recorded base to committed head with the spec and acceptance evidence. Retain ownership and wait for the verdict.
-2. On **Request changes**, automatically fix blockers on the same branch. Apply TDD to defects, rerun relevant checks and commit corrections separately. If only evidence is missing, collect it against the same revision. Resubmit the full delivery in the same run with corrections and evidence. Optional suggestions alone do not reopen an approved delivery.
-3. On **Approve**, confirm the head matches the reviewed commit. Fetch the remote target where applicable and check the current base. If it moved, incorporate it into the delivery, verify and obtain fresh review. Repeat the base check after any concurrent update.
-4. Follow the project's integration and publication rules, including restrictions, required pull requests and approvals. Technical approval cannot replace required human approval. If no integration or publication rules apply, automatically merge into main and push to the remote.
-5. Verify delivery on the remote target when applicable. Report delivery state, reviewed and published commits, and remaining blockers. For blocked publication, include the approved commit and any reason the remote gave.
+## Deliver within scope
+
+By default, approval of the specification authorises the full delivery. Once all required checks and approvals pass, commit, merge and push the reviewed changes. Respect narrower user instructions, including local-only work, and follow repository rules.
+
+Include only the scoped changes and their task updates. Reuse a matching commit or verify the new commit against the reviewed snapshot. Follow the required branch or pull request workflow. Check the latest target before integration. If the content or base changes, rerun affected checks and obtain fresh independent approval. Never publish unrelated commits.
+
+Report verification results, any reviewed and published commits, and remaining blockers. Verify the remote result before reporting publication.

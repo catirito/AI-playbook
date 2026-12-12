@@ -1,6 +1,6 @@
 # AI Playbook
 
-AI Playbook helps you take a request from an initial conversation to a reviewed, published change. Start with an idea, an existing specification, or a branch that needs review.
+AI Playbook helps you take a request from an initial conversation to a verified change. Start with an idea, an existing specification, or a branch that needs review.
 
 ## Installation
 
@@ -63,24 +63,29 @@ npx skills@latest add catirito/AI-playbook --agent opencode --skill '*'
 
 ## Use the skills
 
-Start with **Refine** to explore an idea. Check the restatement and correct it as needed. If a decision needs an experiment, try **Prototype** before asking **To Spec** to document the result.
+You can call any skill directly or use it as part of a workflow. No custom profiles are required.
+
+Use **Init** when setting up a project or revising its local rules. If your project already has the instructions it needs, skip this step. To explore an idea, start with **Refine**. If a decision needs an experiment, try **Prototype** before asking **To Spec** to document the result.
 
 | Skill | When to use it |
 | --- | --- |
-| [refine](.agents/skills/refine/SKILL.md) | Clarify a request through numbered questions. Each round shows the agent's confidence. The interview ends with a restatement in your language. |
-| [in-your-own-words](.agents/skills/in-your-own-words/SKILL.md) | See what the agent understood while you can still correct it. Refine includes this step automatically. |
-| [to-spec](.agents/skills/to-spec/SKILL.md) | Save a spec directly from a clear brief, or clarify open decisions with Refine first. Choose direct implementation for a small change, a task breakdown for a larger one, or stop at the document. |
+| [init](.agents/skills/init/SKILL.md) | Create `AGENTS.md` or update selected sections in a new or existing project. Discuss one decision at a time and approve the final preview before any edits. |
+| [refine](.agents/skills/refine/SKILL.md) | Clarify a request through numbered questions. Each round shows the current confidence level. The interview ends with a restatement in your language. |
+| [in-your-own-words](.agents/skills/in-your-own-words/SKILL.md) | Check a plain-language restatement of your request and correct any misunderstandings. Refine includes this step automatically. |
+| [to-spec](.agents/skills/to-spec/SKILL.md) | Save and link the spec. Once the requirements are confirmed and approved, proceed to Implement. Say “documentation only” to stop at the spec or request a task breakdown. |
 | [to-tasks](.agents/skills/to-tasks/SKILL.md) | Split a spec into verifiable tasks with real dependencies. Ready tasks start automatically. Say “plan only” to stop after saving the plan. |
-| [bug-report](.agents/skills/bug-report/SKILL.md) | Report a problem in your own words. The agent investigates the cause, clarifies misunderstood requirements with Refine, and hands the numbered report to Bug Fix. Say “report only” to stop after documentation. |
+| [bug-report](.agents/skills/bug-report/SKILL.md) | Investigate a reported problem, clarify misunderstood requirements with Refine and pass the numbered report to Bug Fix. Say “report only” to stop after documentation. |
 | [bug-fix](.agents/skills/bug-fix/SKILL.md) | Hand a numbered bug report to Implement for correction and delivery. The report records verification of the original failure. |
-| [implement](.agents/skills/implement/SKILL.md) | Deliver a spec or ready tasks on a branch, commit the work, and request review. After approval it integrates and pushes the delivery under the repository's existing rules. |
+| [implement](.agents/skills/implement/SKILL.md) | Implement a brief or ready tasks, verify the result and request independent review. For an approved spec, commit, merge and push by default once all required checks and approvals pass. User restrictions and repository rules take precedence. |
 | [prototype](.agents/skills/prototype/SKILL.md) | Try a design or feasibility question in a disposable experiment and carry the useful findings into a future implementation. |
-| [architect](.agents/skills/architect/SKILL.md) | Compare two designs and decide which module owns each responsibility. Call it explicitly or let Implement consult it when a design choice affects several components. |
+| [architect](.agents/skills/architect/SKILL.md) | Compare two designs and decide which module owns each responsibility. Use it directly or during implementation for high-risk decisions. |
 | [tdd](.agents/skills/tdd/SKILL.md) | Develop one observable behaviour at a time. Run a failing test, make it pass, and rerun it after any small refactor. |
-| [code-review](.agents/skills/code-review/SKILL.md) | Review committed changes against the spec and the project's standards. A standalone review returns a verdict. During delivery, Implement takes care of corrections and requests another review. |
+| [code-review](.agents/skills/code-review/SKILL.md) | Review a working tree, commit range or pull request against the spec and project standards. Return findings and an independent verdict without modifying files. |
 
-You can enter the workflow wherever your work already is. Examples for Codex:
+### Examples for Codex
 
+- `$init Review our project and update only the verification and delivery rules in AGENTS.md.`
+- `$to-spec Document the agreed changes to inventory reservations. Documentation only.`
 - `$to-tasks Break down docs/specs/001-lorem-ipsum/spec.md. Plan only.`
 - `$code-review Review the current branch against main using docs/specs/001-lorem-ipsum/spec.md.`
 
@@ -88,9 +93,10 @@ You can enter the workflow wherever your work already is. Examples for Codex:
 
 ```mermaid
 flowchart TD
-    accTitle: From Refine to Implement
-    accDescr: Refine an idea and check the restatement. Optionally test an open question with Prototype before requesting a spec. Specs, ready tasks, and confirmed bug reports lead to Implement.
+    accTitle: From a request to a reviewed change
+    accDescr: Init optionally sets project rules. Approved specs, ready tasks and confirmed bug reports lead to Implement. Use Architect for high-risk decisions and TDD for behaviour changes. Code Review checks the result independently.
 
+    setup("<b>Init</b><br/>Set project rules")
     refine("<b>Refine</b><br/>Clarify the goal")
     restate("<b>In Your Own Words</b><br/>Check the brief")
     prototype("<b>Prototype</b><br/>Test an idea")
@@ -99,6 +105,9 @@ flowchart TD
     bug("<b>Bug Report</b><br/>Establish the cause")
     fix("<b>Bug Fix</b><br/>Prepare the correction")
     build("<b>Implement</b><br/>Build and verify")
+    design("<b>Architect</b><br/>Compare designs")
+    tdd("<b>TDD</b><br/>Test each behaviour")
+    review("<b>Code Review</b><br/>Check the delivery")
 
     refine -->|Restate| restate
     restate -->|Correct| refine
@@ -106,9 +115,14 @@ flowchart TD
     refine -.->|Experiment| prototype
     prototype -.->|Request a spec| spec
 
-    spec -->|One delivery| build
-    spec -.->|Multiple deliveries| tasks
+    spec -->|Requirements confirmed and approved| build
+    spec -.->|On request| tasks
     tasks -->|Ready tasks| build
     bug -->|Confirmed report| fix
     fix --> build
+    setup -.->|Project rules| build
+    build -.->|High-risk decisions| design
+    build -.->|Behaviour changes| tdd
+    build --> review
+    review -->|Changes requested| build
 ```
