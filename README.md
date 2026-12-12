@@ -67,20 +67,27 @@ You can call any skill directly or use it as part of a workflow. No custom profi
 
 Use **Init** when setting up a project or revising its local rules. If your project already has the instructions it needs, skip this step. To explore an idea, start with **Refine**. If a decision needs an experiment, try **Prototype** before asking **To Spec** to document the result.
 
+### Shared
+
 | Skill | When to use it |
 | --- | --- |
-| [init](.agents/skills/init/SKILL.md) | Create `AGENTS.md` or update selected sections in a new or existing project. Discuss one decision at a time and approve the final preview before any edits. |
-| [refine](.agents/skills/refine/SKILL.md) | Clarify a request through numbered questions. Each round shows the current confidence level. The interview ends with a restatement in your language. |
-| [in-your-own-words](.agents/skills/in-your-own-words/SKILL.md) | Check a plain-language restatement of your request and correct any misunderstandings. Refine includes this step automatically. |
-| [to-spec](.agents/skills/to-spec/SKILL.md) | Save and link the spec. Once the requirements are confirmed and approved, proceed to Implement. Say “documentation only” to stop at the spec or request a task breakdown. |
-| [to-tasks](.agents/skills/to-tasks/SKILL.md) | Split a spec into verifiable tasks with real dependencies. Ready tasks start automatically. Say “plan only” to stop after saving the plan. |
-| [bug-report](.agents/skills/bug-report/SKILL.md) | Investigate a reported problem, clarify misunderstood requirements with Refine and pass the numbered report to Bug Fix. Say “report only” to stop after documentation. |
-| [bug-fix](.agents/skills/bug-fix/SKILL.md) | Hand a numbered bug report to Implement for correction and delivery. The report records verification of the original failure. |
-| [implement](.agents/skills/implement/SKILL.md) | Implement a brief or ready tasks, verify the result and request independent review. For an approved spec, commit, merge and push by default once all required checks and approvals pass. User restrictions and repository rules take precedence. |
-| [prototype](.agents/skills/prototype/SKILL.md) | Try a design or feasibility question in a disposable experiment and carry the useful findings into a future implementation. |
-| [architect](.agents/skills/architect/SKILL.md) | Compare two designs and decide which module owns each responsibility. Use it directly or during implementation for high-risk decisions. |
-| [tdd](.agents/skills/tdd/SKILL.md) | Develop one observable behaviour at a time. Run a failing test, make it pass, and rerun it after any small refactor. |
-| [code-review](.agents/skills/code-review/SKILL.md) | Review a working tree, commit range or pull request against the spec and project standards. Return findings and an independent verdict without modifying files. |
+| [refine](.agents/skills/shared/refine/SKILL.md) | Clarify a request through numbered questions. Each round shows the current confidence level. The interview ends with a restatement in your language. |
+| [in-your-own-words](.agents/skills/shared/in-your-own-words/SKILL.md) | Check a plain-language restatement of your request and correct any misunderstandings. Refine includes this step automatically. |
+
+### Engineering
+
+| Skill | When to use it |
+| --- | --- |
+| [init](.agents/skills/engineering/init/SKILL.md) | Create `AGENTS.md` or update selected sections in a new or existing project. Discuss one decision at a time and approve the final preview before any edits. |
+| [to-spec](.agents/skills/engineering/to-spec/SKILL.md) | Save and link the spec. Once the requirements are confirmed and approved, proceed to Implement. Say “documentation only” to stop at the spec or request a task breakdown. |
+| [to-tasks](.agents/skills/engineering/to-tasks/SKILL.md) | Split a spec into verifiable tasks with real dependencies. Ready tasks start automatically. Say “plan only” to stop after saving the plan. |
+| [bug-report](.agents/skills/engineering/bug-report/SKILL.md) | Investigate a reported problem, clarify misunderstood requirements with Refine and pass the numbered report to Bug Fix. Say “report only” to stop after documentation. |
+| [bug-fix](.agents/skills/engineering/bug-fix/SKILL.md) | Hand a numbered bug report to Implement for correction and delivery. The report records verification of the original failure. |
+| [implement](.agents/skills/engineering/implement/SKILL.md) | Implement a brief or ready tasks, verify the result and request independent review. For an approved spec, commit, merge and push by default once all required checks and approvals pass. User restrictions and repository rules take precedence. |
+| [prototype](.agents/skills/engineering/prototype/SKILL.md) | Try a design or feasibility question in a disposable experiment and carry the useful findings into a future implementation. |
+| [architect](.agents/skills/engineering/architect/SKILL.md) | Compare two designs and decide which module owns each responsibility. Use it directly or during implementation for high-risk decisions. |
+| [tdd](.agents/skills/engineering/tdd/SKILL.md) | Develop one observable behaviour at a time. Run a failing test, make it pass, and rerun it after any small refactor. |
+| [code-review](.agents/skills/engineering/code-review/SKILL.md) | Review a working tree, commit range or pull request against the spec and project standards. Return findings and an independent verdict without modifying files. |
 
 ### Examples for Codex
 
