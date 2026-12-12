@@ -1,0 +1,3 @@
+interface:
+  display_name: "Init"
+  short_description: "Set up project instructions one decision at a time."
