@@ -1,7 +1,5 @@
 # AI Playbook Privacy Policy
 
-**Status:** Draft for review. The publisher must finalize the support contact and support-data retention before this policy is used in a directory listing.
-
 This policy describes AI Playbook, the skills-only plugin maintained in the [Catirito repository](https://github.com/catirito/AI-playbook). It does not replace the privacy policies of ChatGPT, Codex, GitHub, or other services you use.
 
 ## Data the publisher receives from plugin use
