@@ -2,5 +2,12 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ai-playbook",
   "version": "0.3.0",
-  "description": "AI skills for turning a request into a clear spec, building it with tests, and reviewing the result against what you asked for."
+  "description": "AI skills for turning a request into a clear spec, building it with tests, and reviewing the result against what you asked for.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "privacyPolicyURL": "https://github.com/catirito/AI-playbook/blob/main/PRIVACY.md"
+      }
+    }
+  }
 }
