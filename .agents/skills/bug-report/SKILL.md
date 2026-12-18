@@ -11,7 +11,7 @@ Start with the user's account. Establish the triggering action, what happened an
 
 Trace the first point where behaviour diverges from the intended outcome. Test the competing explanations with an observation that would distinguish them. A screenshot can establish a symptom while leaving its cause open. While the cause is uncertain, keep the investigation in the conversation and say what evidence would resolve it.
 
-Distinguish an implementation defect from a misunderstood specification. Both can contribute. If the requirement is misunderstood or ambiguous, ask [Refine](../../shared/refine/SKILL.md) to clarify the disputed behaviour with the user. Use the returned restatement as the expected result and continue investigating the cause. Record which interpretation produced the observed result and which behaviour the user intended. If the discussion establishes a new feature request, return that conclusion to the user.
+Distinguish an implementation defect from a misunderstood specification. Both can contribute. If the requirement is misunderstood or ambiguous, ask [Refine](../refine/SKILL.md) to clarify the disputed behaviour with the user. Use the returned restatement as the expected result and continue investigating the cause. Record which interpretation produced the observed result and which behaviour the user intended. If the discussion establishes a new feature request, return that conclusion to the user.
 
 ## Save and hand off
 

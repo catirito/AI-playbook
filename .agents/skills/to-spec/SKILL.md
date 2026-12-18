@@ -5,7 +5,7 @@ description: Write a local Markdown specification when the user asks to document
 
 # Document the agreed brief
 
-Start with the request, any existing restatement, and the user's latest corrections. If the outcome, scope, and acceptance criteria are clear, write the spec directly. If a decision would change what gets delivered or how success is judged, use [Refine](../../shared/refine/SKILL.md) for that open decision. Once the interview returns the clarified brief, save the requested spec. The original request is sufficient authorisation to write it.
+Start with the request, any existing restatement, and the user's latest corrections. If the outcome, scope, and acceptance criteria are clear, write the spec directly. If a decision would change what gets delivered or how success is judged, use [Refine](../refine/SKILL.md) for that open decision. Once the interview returns the clarified brief, save the requested spec. The original request is sufficient authorisation to write it.
 
 Make the specification understandable without the conversation. Explain the problem and intended result, identify what the delivery covers and any relevant exclusions, and give observable acceptance criteria. Preserve agreed terms, thresholds and constraints. Use a few paragraphs or bullets for a small change. Omit the interview history and empty sections.
 
