@@ -20,4 +20,4 @@ Only grant access to repositories, files, and tools needed for the task. Review 
 
 If you contact the publisher for help, the publisher may receive your account name or return address, your message, and any material you choose to attach. This information is used to respond and investigate the issue. Public GitHub discussions and issues may be visible to anyone; do not post private code or personal information there.
 
-Before submitting the plugin for listing, the publisher will add the private contact for support and privacy requests, the retention period for correspondence, and instructions for requesting access or deletion of that data.
+For support or privacy requests, email [bruno.dgreco@gmail.com](mailto:bruno.dgreco@gmail.com). You can use this address to request access to or deletion of personal data the publisher holds about your support request. The publisher deletes support correspondence and attachments 90 days after the request is closed. For data held by ChatGPT, Codex, GitHub, or another service, use that service's privacy controls.
