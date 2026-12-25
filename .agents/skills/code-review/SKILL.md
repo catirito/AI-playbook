@@ -1,36 +1,27 @@
 ---
 name: code-review
-description: Review a working-tree snapshot, commit range or pull request against the specification and project standards, verify findings and return an independent verdict.
+description: Review a diff, branch or PR against requirements. Give a read-only technical verdict.
 ---
 
 # Code Review
 
-Identify the base commit or supplied baseline, explicit delivery scope and applicable spec or task criteria. Review the change and its effects on existing callers.
+Identify scope, spec, base and candidate. For branches or pull requests resolve base and head. For working changes use a reproducible snapshot including scoped staged, unstaged, new and deleted content. Exclude unrelated edits even within shared files.
 
-- For a working-tree review, identify the exact scoped snapshot without requiring a commit. Include relevant staged, unstaged and untracked changes, including deletions. Exclude unrelated edits even within shared files. Use a reproducible identifier such as a digest of the scoped changes including new files.
-- For a branch, commit range or pull request, resolve the exact base and head commits and review their diff.
+Stay read-only. Run only checks that cannot write files or affect external state. Never edit, commit, merge or push. Contributors may report findings but cannot independently approve.
 
-Keep the review read-only. Run existing checks only when they cannot write files or change external state. Never edit, commit, merge or push during a review. If you contributed to the implementation, report your findings and leave approval to an independent review.
+## Assess both questions on one candidate
 
-## Review two questions independently
+- **Spec**. Trace [Acceptance Test](../acceptance-test/SKILL.md) evidence to each agreed outcome. Check omissions, unintended additions and a plausible failure. Separate direct checks from supplied observations. Reproduce reported defects on this revision and give trigger, expected and actual behaviour.
+- **Standards**. Apply [Code quality](../implement/quality.md) and project rules. Check affected callers, regressions, security, cost and recovery. Trace a credible failure or workload for material risks even with passing tests. Cite concrete impact and evidence. Distinguish hypothetical preferences from blockers.
 
-**Spec.** What did the user agree to receive? For each applicable acceptance criterion, identify the observation that demonstrates it. Check for missing behaviour, incorrect results and additions outside the agreed scope.
+For tracked work independently recompute the revision and verify input coverage, both preflight assessments and decision timing. Require reassessment for new risks or missing analysis. Product acceptance cannot replace independent technical review.
 
-**Standards.** Does the change respect the project's documented rules? Check the affected paths for regressions and material risks to security, maintainability or performance. Identify which existing behaviour is at risk and what evidence shows it still works. Even when tests pass, trace a credible failure or workload through the changed path if it could affect recovery or performance. A blocking risk needs evidence of the affected caller, data or workload and the resulting impact. For a maintainability finding, point to the affected code and the concrete cost. Treat preferences and improvements that depend only on hypothetical future needs as optional suggestions.
+## Return and stop
 
-Report findings for each question separately, using the same revision for both.
+Identify base, scope, revision and findings for each question. Cite affected code and rule for violations. For missing checks state what prevented them and what would settle the criterion.
 
-## Establish the evidence
+Independent verdicts:
+- **Approve** when applicable criteria and checks have sufficient evidence and no blocker remains. Approval covers this content only.
+- **Request changes** for failed criteria, material violations, demonstrated avoidable maintenance costs or missing required evidence. State the smallest observable fix for each.
 
-For a reported runtime defect, reproduce the behaviour on the reviewed revision, including when reproduction steps were supplied. Give the triggering input or command, the expected result and the actual result. For a documented-rule violation, cite the rule and the affected code. When a required check cannot run, record the criterion, what prevented verification and what evidence would settle it. An unverified criterion stays open.
-
-## Decide and hand back
-
-Return the base, scope, snapshot identifier or head commit, applicable criteria and findings to the requester. For an independent review, include one verdict.
-
-- **Approve** when relevant checks pass, the applicable acceptance criteria have sufficient evidence and no blocking finding remains. Optional suggestions may remain open.
-- **Request changes** when a criterion fails, a material violation remains, the change demonstrably adds avoidable maintenance work, or required evidence is missing. For each one, describe the smallest observable condition that would close it.
-
-Stop after returning the review. Approval covers only the exact content reviewed.
-
-On a follow-up review, check each blocker and the effects of the fix against the original base. If only evidence was missing, assess the new evidence against the same revision.
+Track consecutive rejections per brief across reviewers, revisions and sessions. Approval resets the count. At three escalate blockers and attempted fixes to the user and pause corrections, review and delivery. On follow-up verify fixes and impacts against the original base, or assess new evidence for unchanged content.

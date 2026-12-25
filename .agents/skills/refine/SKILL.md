@@ -1,24 +1,24 @@
 ---
 name: refine
-description: Use when the user wants to shape a brief through an interview. Group independent questions into numbered rounds to clarify the intended outcome, scope, and signs of success.
+description: Interview the user about unresolved scope or success criteria.
 ---
 
 # Refine a brief
 
-Start from the request and the decisions the user has already made. Check relevant facts yourself using the conversation, project files, or other sources you can access. Identify the problem the proposed solution is meant to solve. Check assumptions that could change the decision and consider whether a simpler option would meet the same need. Ask only when the consequences leave a choice for the user about the approach, scope, outcome or acceptance criteria. Treat a recommendation as a proposal until the user accepts it or explicitly delegates the choice.
+Check the request, prior decisions and accessible evidence. Identify the need behind the proposed solution and test simpler alternatives. Resolve delegated choices within scope and record material reasons. For a delegated spec, first seek the Product Owner's decision or example. Preserve mode and stopping point. Recommendations remain proposals until accepted or delegated.
 
-Before each round, identify what is still unknown and what each answer would change. Ask first about the uncertainty with the greatest effect on the outcome. Group questions only if their prerequisites are settled and each can be answered independently. If one answer could change whether another question is needed, how to frame it, or which options make sense, defer that question. A single ready decision makes a complete round.
+For a feature spec identify its owning epic from the local index. If unclassified, suggest likely epics with reasons and ask which to use. If none fits, propose an epic under the relevant outcome. Do not impose global planning on a small edit.
 
-Start every round with a single line showing your current confidence, for example `Confidence: 70%`. Reassess confidence after each answer. It may rise, stay the same, or fall. If an answer reveals a contradiction or a new dependency, revisit the affected decisions.
+## Interview
 
-Label the questions Q1, Q2, Q3, and so on so the user can reply by number. Where the evidence supports a recommendation, give it alongside the relevant question and briefly explain why. Wait for the user's answers before preparing the next round. Use those answers to drop settled issues, revisit assumptions, and decide which deferred questions are now ready.
+Ask only about consequential gaps, conflicts, reserved preferences or missing authority. For competing interpretations put an explicit decision question before the affected plan. Contrast their consequences on one example and wait for the answer. Return a settled brief without an unnecessary round.
+- Open each round with confidence on its own line, e.g. `Confidence: 70%`.
+- Lead with the highest-impact decision. Group independent questions as Q1, Q2, Q3. Defer questions whose relevance, framing or options depend on earlier answers. One ready question suffices.
+- Explain the consequence and any grounded recommendation. If a smaller first delivery helps, offer its benefit and keep the remaining scope explicit. Leave technical breakdown to planning.
+- Wait for answers. Reassess confidence in either direction, revisit contradictions and drop settled questions.
 
-For a large request, consider whether a smaller first delivery would give the user something useful sooner. If so, describe what they could do with it and why it is worth delivering first. When that choice is ready, include it in the round and let the user decide. Defer questions that depend on the chosen scope. Leave the technical breakdown for planning.
+## Close
 
-## When to close
+Require at least 95% confidence and grounded agreement on goal, scope and observable success. Verify each material decision against an answer, fact or explicit delegation. Ask about consequential alternatives still open regardless of score. For broad outcomes check [quality examples](../define-project/quality.md) and every requested capability.
 
-Continue for as many rounds as needed. Close only at 95% confidence or higher, when the goal, scope, and observable sign of success are clear. Internally check that each decision affecting them is grounded in a user answer, a verified fact, or an explicit delegation. If a plausible alternative would change the delivery and the evidence leaves the choice open, ask about it even if confidence is already high.
-
-At every closure, show the final confidence on its own line and apply [In Your Own Words](../in-your-own-words/SKILL.md). Show the restatement in the same reply, in the user's language. If the user corrects it, incorporate the correction and show the revised understanding.
-
-The restatement is the interview's final output. When another skill requested clarification, return it to that skill so it can resume its work.
+Show final confidence on its own line and apply [In Your Own Words](../in-your-own-words/SKILL.md) in the same reply in the user's language. Restate corrections. End with the restatement or return it to the caller. Confidence never authorises implementation.

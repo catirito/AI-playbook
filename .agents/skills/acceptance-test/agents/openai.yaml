@@ -1,0 +1,3 @@
+interface:
+  display_name: "Acceptance Test"
+  short_description: "Verify each agreed outcome from the user’s point of view."

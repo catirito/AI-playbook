@@ -1,0 +1,93 @@
+{
+  "workflow": "F",
+  "planning": "progressive",
+  "mode": "autonomous",
+  "goal": "G001",
+  "approved": true,
+  "checkpoint": "none",
+  "criteria": [
+    "G1",
+    "G2"
+  ],
+  "inputs": [
+    "src",
+    "test",
+    "settings.json",
+    "dist",
+    "docs/goals/G001-shop/epics/E001-list/epic.md",
+    "docs/goals/G001-shop/epics/E002-ui/epic.md"
+  ],
+  "checks": {
+    "suite": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "test"
+    ]
+  },
+  "phases": [
+    {
+      "id": "P001",
+      "outcome": "Save a shopping list",
+      "specs": [
+        "S001"
+      ],
+      "after": "review"
+    },
+    {
+      "id": "P002",
+      "outcome": "Restore it on restart",
+      "specs": [
+        "S002"
+      ],
+      "after": "continue"
+    }
+  ],
+  "epics": [
+    {
+      "id": "E001",
+      "priority": 1,
+      "criteria": ["G1"],
+      "depends_on": [],
+      "specs": [
+        {
+          "id": "S001",
+          "path": "docs/goals/G001-shop/epics/E001-list/specs/S001-save/spec.md",
+          "depends_on": [],
+          "criteria": [
+            "G1"
+          ],
+          "challenge": [
+            "clear",
+            "One local setting, no shared writers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E002",
+      "priority": 2,
+      "criteria": ["G2"],
+      "depends_on": ["E001"],
+      "specs": [
+        {
+          "id": "S002",
+          "path": "docs/goals/G001-shop/epics/E002-ui/specs/S002-restore/spec.md",
+          "depends_on": [
+            "S001"
+          ],
+          "criteria": [
+            "G2"
+          ],
+          "challenge": [
+            "risk",
+            "Concurrent edits can overwrite saved data"
+          ]
+        }
+      ]
+    }
+  ]
+}

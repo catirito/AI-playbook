@@ -1,12 +1,10 @@
 ---
 name: in-your-own-words
-description: Use when the user asks you to say what you understood in your own words, either from a standalone request or after an interview.
+description: Restate intent, scope and exclusions after refinement or corrections.
 ---
 
 # Restate the brief
 
-Use the request and any decisions already made. In a few sentences of your own, explain the problem the user wants to solve, the result they expect, and how they will recognise it. Preserve the agreed scope, exclusions, and acceptance criteria. Keep any exact term or threshold whose wording affects the outcome.
+In the user's language, summarise the problem, expected result and observable success. Preserve agreed scope, exclusions, criteria, exact terms and thresholds. Distinguish the user's statements from your interpretation. For a goal or vision give an example and a plausible misreading.
 
-If a genuine uncertainty changes your reading, name the open point and explain its effect separately from what is settled. Otherwise the restatement is enough. Leave room for correction without requiring confirmation. If the user corrects your reading, return the revised understanding.
-
-End with the restatement. Do not start another interview, draw up a plan, or begin implementation.
+Separate consequential uncertainty and explain its effect. Allow correction without demanding confirmation. Restate any revision. Return to the caller for internal checks or stop here. Do not start an interview, plan or implementation.

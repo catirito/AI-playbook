@@ -1,0 +1,3 @@
+interface:
+  display_name: "Execute Goal"
+  short_description: "Plan or resume an agreed goal through verified delivery."

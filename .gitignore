@@ -1,0 +1,6 @@
+/docs/
+/examples/
+/test/
+/tests/
+__pycache__/
+*.py[cod]

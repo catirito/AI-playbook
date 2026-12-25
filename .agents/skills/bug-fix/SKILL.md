@@ -1,12 +1,10 @@
 ---
 name: bug-fix
-description: Resolve a numbered bug report through Implement and record verification of the original failure in the report.
+description: Fix a diagnosed defect from an existing report when requested. Recheck the failure.
 ---
 
 # Bug Fix
 
-Give [Implement](../implement/SKILL.md) the numbered report from [Bug Report](../bug-report/SKILL.md) or the user as the delivery brief. Use the evidence already in the report. If new evidence contradicts the diagnosis or the intended behaviour is unclear, return the same report to Bug Report for clarification.
+Proceed only if the user requested correction. A report alone grants no authority to edit the product. Pass the numbered [Bug Report](../bug-report/SKILL.md) or user-supplied report to [Implement](../implement/SKILL.md). Reuse its evidence. Return the same report for clarification if diagnosis or intended behaviour becomes uncertain.
 
-Before review, run the report's acceptance check where the user encountered the failure. Record the result and regression evidence in the report. Once the check passes, set the first line to `Status: Fixed` and include the updated report in the changes submitted for review.
-
-Reopen the same report if the failure returns or review invalidates the verification.
+Before review rerun the original user-facing check. Record results and regression evidence. On success set the first line to `Status: Fixed` and include the report in review. Reopen it if verification fails later or the defect recurs.

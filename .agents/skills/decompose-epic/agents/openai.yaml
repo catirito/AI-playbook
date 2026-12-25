@@ -1,0 +1,3 @@
+interface:
+  display_name: "Decompose Epic"
+  short_description: "Split one epic into candidate specs with explicit prerequisites."

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Challenge"
+  short_description: "Question assumptions and return findings without making changes."

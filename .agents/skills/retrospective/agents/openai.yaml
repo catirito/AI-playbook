@@ -1,0 +1,3 @@
+interface:
+  display_name: "Retrospective"
+  short_description: "Propose a process improvement from delivery evidence."
